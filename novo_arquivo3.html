@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>15 Anos da Anne - Convite Especial</title>
+    
+    <!-- Fontes caligráficas -->
+    <link href="https://fonts.googleapis.com/css2?family=Tangerine:wght@400;700&family=Dancing+Script:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Dancing Script', cursive;
+            background: linear-gradient(135deg, #0d1b3a, #1e3c72, #2a5298);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Fundo decorado com prata e branco */
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: 
+                radial-gradient(circle at 20% 20%, rgba(255,255,255,0.2) 2px, transparent 2px),
+                radial-gradient(circle at 80% 80%, rgba(192,192,192,0.2) 1px, transparent 1px),
+                radial-gradient(circle at 40% 60%, rgba(255,255,255,0.1) 3px, transparent 3px);
+            background-size: 100px 100px, 150px 150px, 200px 200px;
+            animation: sparkle 3s ease-in-out infinite;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 0.4; }
+            50% { opacity: 0.9; }
+        }
+
+        /* Neve caindo com variedade */
+        .snowflake {
+            position: absolute;
+            top: -10px;
+            color: rgba(255, 255, 255, 0.9);
+            user-select: none;
+            pointer-events: none;
+            animation: fall linear infinite;
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.8);
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+
+        /* Container glassmorphism com borda prateada */
+        .container {
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 2px solid rgba(192, 192, 192, 0.4);
+            padding: 60px;
+            border-radius: 30px;
+            box-shadow: 
+                0 15px 35px rgba(0, 0, 0, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Título caligráfico com brilho */
+        h1 {
+            color: #ffffff;
+            margin-bottom: 20px;
+            font-size: 48px;
+            font-family: 'Tangerine', cursive;
+            text-shadow: 
+                3px 3px 6px rgba(0, 0, 0, 0.4),
+                0 0 30px rgba(255, 255, 255, 0.6);
+            letter-spacing: 3px;
+            position: relative;
+        }
+
+        h1::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #c0c0c0, transparent);
+        }
+
+        .subtitle {
+            color: #e8f4fd;
+            font-size: 26px;
+            margin-bottom: 40px;
+            font-weight: 500;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Elementos decorativos prateados */
+        .decoration {
+            position: absolute;
+            color: rgba(192, 192, 192, 0.7);
+            font-size: 35px;
+            animation: float 6s ease-in-out infinite;
+            text-shadow: 0 0 10px rgba(192, 192, 192, 0.5);
+        }
+
+        .decoration:nth-child(1) { top: 15px; left: 15px; animation-delay: 0s; }
+        .decoration:nth-child(2) { top: 25px; right: 20px; animation-delay: 2s; }
+        .decoration:nth-child(3) { bottom: 25px; left: 20px; animation-delay: 4s; }
+        .decoration:nth-child(4) { bottom: 15px; right: 15px; animation-delay: 1s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-25px) rotate(180deg); }
+        }
+
+        /* Formulários com estilo */
+        .form-container { display: none; }
+        .form-container.active { display: block; }
+
+        label {
+            display: block;
+            margin-bottom: 12px;
+            color: #ffffff;
+            font-size: 24px;
+            font-weight: 500;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        input {
+            width: 100%;
+            padding: 18px 25px;
+            border: 2px solid rgba(192, 192, 192, 0.6);
+            border-radius: 35px;
+            font-size: 20px;
+            background: rgba(255, 255, 255, 0.95);
+            color: #1e3c72;
+            transition: all 0.3s ease;
+            font-family: 'Dancing Script', cursive;
+            text-align: center;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #c0c0c0;
+            box-shadow: 
+                0 0 20px rgba(192, 192, 192, 0.6),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8);
+            background: rgba(255, 255, 255, 1);
+        }
+
+        input::placeholder {
+            color: #7a9bc8;
+            font-style: italic;
+        }
+
+        /* Botão prateado com efeito de brilho */
+        button {
+            background: linear-gradient(135deg, #4a90e2, #357abd, #1e5799);
+            color: white;
+            border: none;
+            padding: 20px 50px;
+            border-radius: 35px;
+            font-size: 26px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+            font-family: 'Dancing Script', cursive;
+            box-shadow: 
+                0 8px 20px rgba(0, 0, 0, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
+            letter-spacing: 2px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        button::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(192, 192, 192, 0.4), transparent);
+            transform: rotate(45deg);
+            transition: all 0.5s;
+        }
+
+        button:hover {
+            transform: translateY(-4px);
+            box-shadow: 
+                0 12px 30px rgba(0, 0, 0, 0.5),
+                inset 0 1px 0 rgba(255, 255, 255, 0.4);
+        }
+
+        button:hover::before {
+            animation: brilhoPrata 0.6s ease-in-out;
+        }
+
+        @keyframes brilhoPrata {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+
+        /* Mensagem de sucesso com efeitos */
+        .success-message {
+            display: none;
+            color: #ffffff;
+            text-align: center;
+        }
+
+        .success-message.active {
+            display: block;
+        }
+
+        .success-icon {
+            font-size: 90px;
+            color: #ffffff;
+            margin-bottom: 25px;
+            text-shadow: 0 0 25px rgba(255, 255, 255, 0.9);
+            animation: pulsePrata 2s ease-in-out infinite;
+        }
+
+        @keyframes pulsePrata {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+
+        .success-text {
+            font-size: 32px;
+            color: #ffffff;
+            margin-top: 25px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4);
+            line-height: 1.5;
+        }
+
+        /* Loading elegante */
+        .loading {
+            display: none;
+            color: #ffffff;
+            font-size: 20px;
+            margin-top: 15px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        .loading.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- Elementos decorativos prateados -->
+    <div class="decoration">❄</div>
+    <div class="decoration">✦</div>
+    <div class="decoration">❅</div>
+    <div class="decoration">✧</div>
+
+    <!-- Neve animada -->
+    <div id="snow"></div>
+
+    <div class="container">
+        <!-- Tela inicial -->
+        <div id="welcome" class="form-container active">
+            <h1>15 Anos da Anne</h1>
+            <p class="subtitle">Você está convidado!</p>
+            <button onclick="showForm()">Confirmar Presença</button>
+        </div>
+
+        <!-- Formulário de nome -->
+        <div id="form1" class="form-container">
+            <h1>Confirme sua presença</h1>
+            <form onsubmit="saveName(event)">
+                <div class="form-group">
+                    <label for="nome">Nome e Sobrenome:</label>
+                    <input type="text" id="nome" name="nome" required placeholder="Digite seu nome completo">
+                </div>
+                <button type="submit">Continuar</button>
+            </form>
+        </div>
+
+        <!-- Formulário de contato -->
+        <div id="form2" class="form-container">
+            <h1>Quase lá!</h1>
+            <form onsubmit="saveContact(event)">
+                <div class="form-group">
+                    <label for="contato">Telefone ou Instagram:</label>
+                    <input type="text" id="contato" name="contato" required placeholder="(00) 00000-0000 ou @seuinstagram">
+                </div>
+                <div class="loading" id="loading" style="display: none;">💎 Salvando com estilo...</div>
+                <button type="submit">✨ Concluir</button>
+            </form>
+        </div>
+
+        <!-- Mensagem de sucesso -->
+        <div id="success" class="success-message">
+            <div class="success-icon">✓</div>
+            <h1>Concluído!</h1>
+            <p class="success-text">Você está na lista de convidados do aniversário de 15 anos da Anne!</p>
+            <p style="margin-top: 25px; color: #e8f4fd; font-size: 22px;">✨ Aguarde o convite com mais detalhes!</p>
+        </div>
+    </div>
+
+    <script>
+        // Criar neve animada com variedade
+        function createSnowflake() {
+            const snow = document.createElement('div');
+            snow.className = 'snowflake';
+            
+            // Diferentes símbolos de neve e cristais
+            const simbolos = ['❄', '❅', '❆', '✦', '✧', '⋆', '✶', '✷'];
+            snow.innerHTML = simbolos[Math.floor(Math.random() * simbolos.length)];
+            
+            snow.style.left = Math.random() * 100 + '%';
+            snow.style.animationDuration = Math.random() * 4 + 3 + 's';
+            snow.style.opacity = Math.random() * 0.8 + 0.2;
+            snow.style.fontSize = Math.random() * 20 + 10 + 'px';
+            
+            document.getElementById('snow').appendChild(snow);
+            
+            setTimeout(() => {
+                snow.remove();
+            }, 7000);
+        }
+
+        // Criar neve continuamente
+        setInterval(createSnowflake, 150);
+
+        // Funções de navegação
+        function showForm() {
+            document.getElementById('welcome').classList.remove('active');
+            document.getElementById('form1').classList.add('active');
+        }
+
+        function saveName(event) {
+            event.preventDefault();
+            document.getElementById('form1').classList.remove('active');
+            document.getElementById('form2').classList.add('active');
+        }
+
+        function saveContact(event) {
+            event.preventDefault();
+            
+            const nome = document.getElementById('nome').value;
+            const contato = document.getElementById('contato').value;
+            const data = new Date().toLocaleString('pt-BR');
+            
+            // Mostrar loading com estilo
+            document.getElementById('loading').classList.add('active');
+            
+            // Salvar no navegador (conectado com a lista privada)
+            let convidados = JSON.parse(localStorage.getItem('convidadosAnne') || '[]');
+            
+            // Adiciona novo convidado
+            convidados.push({
+                numero: convidados.length + 1,
+                nome: nome,
+                contato: contato,
+                data: data
+            });
+            
+            // Salva de volta
+            localStorage.setItem('convidadosAnne', JSON.stringify(convidados));
+            
+            console.log('✅ Convidado salvo com estilo:', nome);
+            console.log('📊 Total na lista:', convidados.length);
+            
+            // Esconder loading e mostrar sucesso
+            setTimeout(() => {
+                document.getElementById('loading').classList.remove('active');
+                document.getElementById('form2').classList.remove('active');
+                document.getElementById('success').classList.add('active');
+                
+                // Alerta visual que foi salvo
+                alert(`✨ ${nome} foi adicionado à lista com sucesso!`);
+            }, 1500);
+        }
+    </script>
+</body>
+</html>
